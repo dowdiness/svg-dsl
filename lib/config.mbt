@@ -3,6 +3,7 @@
 
 ///|
 /// Configuration for SVG rendering
+#derive(Debug, Eq)
 pub struct SvgConfig {
   /// Indentation spaces for pretty printing (0 for compact)
   indent : Int32
@@ -18,7 +19,7 @@ pub struct SvgConfig {
   default_stroke_width : Double
   /// Default font size
   default_font_size : Double
-} derive(Debug, Eq)
+}
 
 ///|
 /// Implement Default trait for SvgConfig
