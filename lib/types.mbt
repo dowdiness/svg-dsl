@@ -16,6 +16,7 @@ pub trait Renderable {
 ///|
 /// SVG element tree representation
 /// Each variant represents an SVG element with its attributes and children
+#derive(Debug, Eq)
 pub enum SvgElement {
   /// Root SVG element
   Svg(attrs~ : Array[Attr], children~ : Array[SvgElement])
@@ -45,7 +46,7 @@ pub enum SvgElement {
   Use(attrs~ : Array[Attr])
   /// Raw SVG content (escape hatch for unsupported elements)
   Raw(content~ : String)
-} derive(Debug, Eq)
+}
 
 ///|
 pub impl Show for SvgElement with fn output(self, logger) {
@@ -54,10 +55,11 @@ pub impl Show for SvgElement with fn output(self, logger) {
 
 ///|
 /// Attribute key-value pair
+#derive(Debug, Eq)
 pub struct Attr {
   name : String
   value : String
-} derive(Debug, Eq)
+}
 
 ///|
 pub impl Show for Attr with fn output(self, logger) {
@@ -66,6 +68,7 @@ pub impl Show for Attr with fn output(self, logger) {
 
 ///|
 /// Path command for SVG path data
+#derive(Eq)
 pub enum PathCmd {
   /// Move to (absolute)
   M(Double, Double)
@@ -105,7 +108,7 @@ pub enum PathCmd {
   A_rel(Double, Double, Double, Bool, Bool, Double, Double)
   /// Close path
   Z
-} derive(Eq)
+}
 
 ///|
 /// Custom Show implementation for PathCmd that outputs SVG path data format
@@ -145,6 +148,7 @@ pub impl Show for PathCmd with fn output(self, logger) {
 
 ///|
 /// Transform operation for SVG transform attribute
+#derive(Eq)
 pub enum Transform {
   /// Translate by (tx, ty)
   Translate(Double, Double)
@@ -158,7 +162,7 @@ pub enum Transform {
   SkewY(Double)
   /// General matrix transform
   Matrix(Double, Double, Double, Double, Double, Double)
-} derive(Eq)
+}
 
 ///|
 /// Custom Show implementation for Transform that outputs SVG transform format

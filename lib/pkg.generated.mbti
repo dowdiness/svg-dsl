@@ -205,10 +205,11 @@ pub fn xmlns() -> Attr
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug)
 pub struct Attr {
   name : String
   value : String
-} derive(Eq, @debug.Debug)
+}
 pub fn Attr::equal(Self, Self) -> Bool
 pub fn Attr::not_equal(Self, Self) -> Bool
 pub fn Attr::output(Self, &Logger) -> Unit
@@ -216,6 +217,7 @@ pub fn Attr::to_repr(Self) -> @debug.Repr
 pub fn Attr::to_string(Self) -> String
 pub impl Show for Attr
 
+#derive(Eq)
 pub enum PathCmd {
   M(Double, Double)
   M_rel(Double, Double)
@@ -236,22 +238,23 @@ pub enum PathCmd {
   A(Double, Double, Double, Bool, Bool, Double, Double)
   A_rel(Double, Double, Double, Bool, Bool, Double, Double)
   Z
-} derive(Eq)
+}
 pub fn PathCmd::equal(Self, Self) -> Bool
 pub fn PathCmd::not_equal(Self, Self) -> Bool
 pub fn PathCmd::output(Self, &Logger) -> Unit
 pub fn PathCmd::to_string(Self) -> String
 pub impl Show for PathCmd
 
+#derive(Eq, @debug.Debug)
 pub struct SvgConfig {
-  indent : Int
-  precision : Int
+  indent : Int32
+  precision : Int32
   xml_declaration : Bool
   default_stroke : String
   default_fill : String
   default_stroke_width : Double
   default_font_size : Double
-} derive(Eq, @debug.Debug)
+}
 pub fn SvgConfig::compact() -> Self
 pub fn SvgConfig::dark_theme() -> Self
 pub fn SvgConfig::default() -> Self
@@ -261,11 +264,12 @@ pub fn SvgConfig::not_equal(Self, Self) -> Bool
 pub fn SvgConfig::to_repr(Self) -> @debug.Repr
 pub fn SvgConfig::with_default_fill(Self, String) -> Self
 pub fn SvgConfig::with_default_stroke(Self, String) -> Self
-pub fn SvgConfig::with_indent(Self, Int) -> Self
-pub fn SvgConfig::with_precision(Self, Int) -> Self
+pub fn SvgConfig::with_indent(Self, Int32) -> Self
+pub fn SvgConfig::with_precision(Self, Int32) -> Self
 pub fn SvgConfig::with_xml_declaration(Self, Bool) -> Self
 pub impl Default for SvgConfig
 
+#derive(Eq, @debug.Debug)
 pub enum SvgElement {
   Svg(attrs~ : Array[Attr], children~ : Array[SvgElement])
   G(attrs~ : Array[Attr], children~ : Array[SvgElement])
@@ -281,7 +285,7 @@ pub enum SvgElement {
   Marker(attrs~ : Array[Attr], children~ : Array[SvgElement])
   Use(attrs~ : Array[Attr])
   Raw(content~ : String)
-} derive(Eq, @debug.Debug)
+}
 pub fn SvgElement::add_child(Self, Self) -> Self
 pub fn SvgElement::add_children(Self, Array[Self]) -> Self
 pub fn SvgElement::class_(Self, String) -> Self
@@ -303,6 +307,7 @@ pub fn SvgElement::with_attrs(Self, Array[Attr]) -> Self
 pub impl Renderable for SvgElement
 pub impl Show for SvgElement
 
+#derive(Eq)
 pub enum Transform {
   Translate(Double, Double)
   Scale(Double, Double)
@@ -310,7 +315,7 @@ pub enum Transform {
   SkewX(Double)
   SkewY(Double)
   Matrix(Double, Double, Double, Double, Double, Double)
-} derive(Eq)
+}
 pub fn Transform::equal(Self, Self) -> Bool
 pub fn Transform::not_equal(Self, Self) -> Bool
 pub fn Transform::output(Self, &Logger) -> Unit
